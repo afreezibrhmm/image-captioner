@@ -7,7 +7,7 @@ const app = express();
 app.use(require('cors')());
 const PORT = process.env.PORT || 3000;
 
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 // Use memory storage for fast RAM processing
 const upload = multer({ 
     storage: multer.memoryStorage(),
