@@ -51,9 +51,10 @@ app.post('/api/upload', upload.array('photos'), async (req, res) => {
 
             console.timeEnd(`Time taken for ${file.originalname}`); 
 
+            // NEW CODE (Cloud-friendly relative URL)
             processedFiles.push({
                 originalName: file.originalname,
-                url: `http://localhost:${PORT}/processed/${outputFilename}`
+                url: `/processed/${outputFilename}` 
             });
         }
 
